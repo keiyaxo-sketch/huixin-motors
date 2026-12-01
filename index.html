@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Huixin Motors SRL: movilidad eléctrica urbana y utilitaria en Bolivia." />
+  <title>Huixin Motors | Movilidad eléctrica inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Huixin Motors, inicio">
+        <span class="brand-mark">H</span><span>Huixin <b>Motors</b></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#beneficios">Beneficios eléctricos</a>
+        <a href="#ahorro">Financiamiento</a>
+        <a href="#contacto">Contacto</a>
+        <a class="nav-cta" href="#contacto">Agendar test drive <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> Movilidad inteligente para Bolivia</span>
+        <h1>El futuro de la ciudad <em>ya está aquí.</em></h1>
+        <p>Vehículos eléctricos eficientes, accesibles y listos para transformar tu manera de moverte.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#catalogo">Explorar catálogo <span>→</span></a><a class="btn btn-ghost" href="#contacto"><span class="play">▶</span> Hablar con un asesor</a></div>
+        <div class="hero-stats"><div><strong>0</strong><span>emisiones</span></div><div><strong>70%</strong><span>menos en movilidad</span></div><div><strong>3h</strong><span>carga completa</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=85" alt="Vehículo eléctrico moderno en carretera" />
+        <div class="floating-card range-card"><span class="mini-icon">⌁</span><div><strong>301 km</strong><small>Autonomía máxima</small></div></div>
+        <div class="floating-card eco-card"><span>♧</span><div><strong>100%</strong><small>Eléctrico</small></div></div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Encuentra tu próximo vehículo</span><h2>Diseñados para <em>moverte mejor.</em></h2></div><p>Elige el modelo que se adapta a tu ritmo de vida y descubre una nueva forma de conducir.</p></div>
+        <div class="filter-row" id="filters" role="tablist" aria-label="Filtrar catálogo"></div>
+        <div class="vehicle-grid" id="vehicleGrid"></div>
+      </div>
+    </section>
+
+    <section class="savings-section" id="ahorro"><div class="container savings-grid">
+      <div><span class="eyebrow light">Calcula tu ahorro</span><h2>Más kilómetros.<br /><em>Menos gastos.</em></h2><p>Descubre cuánto puedes ahorrar al mes cambiando gasolina por energía eléctrica.</p><div class="savings-note">✦ Cálculo referencial basado en tarifas promedio locales.</div></div>
+      <div class="calculator-card"><div class="calc-tabs"><button class="calc-tab active" data-calc="km">Kilómetros diarios</button><button class="calc-tab" data-calc="fuel">Gasto semanal</button></div><label id="calcLabel" for="calcInput">¿Cuántos kilómetros recorres al día?</label><div class="input-wrap"><input id="calcInput" type="number" min="1" value="35" /><span id="calcUnit">km</span></div><input id="calcRange" type="range" min="5" max="200" value="35" /><div class="calc-result"><span>Tu ahorro estimado</span><strong id="monthlySavings">Bs. 1.078</strong><small>al mes &nbsp; · &nbsp; <b id="annualSavings">Bs. 12.936</b> al año</small></div></div>
+    </div></section>
+
+    <section class="section benefits-section" id="beneficios"><div class="container"><div class="center-heading"><span class="eyebrow">La diferencia Huixin</span><h2>Todo lo que necesitas para<br /><em>avanzar con confianza.</em></h2></div><div class="benefits-grid"><article><span class="benefit-icon">◈</span><h3>Garantía y repuestos locales</h3><p>Respaldo especializado y repuestos disponibles para que nunca te detengas.</p></article><article><span class="benefit-icon">⌁</span><h3>Carga doméstica sencilla</h3><p>Conecta en cualquier enchufe estándar. Tu casa se convierte en tu estación.</p></article><article><span class="benefit-icon">✦</span><h3>Cero emisiones</h3><p>Muévete por la ciudad con una huella más limpia y silenciosa.</p></article><article><span class="benefit-icon">↘</span><h3>Bajo costo de mantenimiento</h3><p>Menos piezas, menos visitas al taller y más ahorro en el largo plazo.</p></article></div></div></section>
+
+    <section class="contact-section" id="contacto"><div class="container contact-grid"><div class="contact-copy"><span class="eyebrow light">¿Listo para dar el siguiente paso?</span><h2>Tu próxima aventura<br /><em>empieza aquí.</em></h2><p>Agenda una prueba de manejo o conversa con uno de nuestros asesores. Te ayudaremos a encontrar el Huixin ideal para ti.</p><div class="contact-detail"><span>◉</span><div><b>Salas de exposición</b><small>Cochabamba · Santa Cruz · La Paz</small></div></div><div class="contact-detail"><span>◷</span><div><b>Lunes a sábado</b><small>09:00 — 18:30</small></div></div></div><form class="contact-form" id="contactForm"><div class="form-row"><label>Nombre completo<input required name="name" placeholder="Tu nombre" /></label><label>Teléfono / WhatsApp<input required name="phone" placeholder="+591 700 00000" /></label></div><div class="form-row"><label>Ciudad<select name="city"><option>Cochabamba</option><option>Santa Cruz</option><option>La Paz</option><option>Otra ciudad</option></select></label><label>Modelo de interés<select name="model" id="modelSelect"><option value="">Selecciona un modelo</option></select></label></div><label>Mensaje<textarea name="message" rows="4" placeholder="¿En qué podemos ayudarte?"></textarea></label><button class="btn btn-primary" type="submit">Solicitar asesoría <span>→</span></button><p class="form-status" id="formStatus" role="status"></p></form></div></section>
+  </main>
+
+  <footer><div class="container footer-main"><a class="brand" href="#inicio"><span class="brand-mark">H</span><span>Huixin <b>Motors</b></span></a><p>Movilidad eléctrica para una vida más simple, eficiente y sostenible.</p><div class="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="TikTok">♪</a></div></div><div class="container footer-bottom"><span>© 2024 Huixin Motors SRL. Todos los derechos reservados.</span><span>Privacidad &nbsp;·&nbsp; Términos</span></div></footer>
+  <a class="whatsapp" href="https://wa.me/59170000000?text=Hola%20Huixin%20Motors%2C%20quiero%20conocer%20sus%20veh%C3%ADculos." target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp">⌕</a>
+
+  <div class="modal-backdrop" id="vehicleModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><div class="modal-image"><img id="modalImage" alt="" /></div><div class="modal-content"><span class="tag" id="modalTag">Disponible</span><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="spec-grid" id="modalSpecs"></div><a class="btn btn-primary" id="modalQuote" href="#contacto">Cotizar este modelo <span>→</span></a></div></div></div>
+  <script src="home.js"></script>
+  <script src="api-bridge.js"></script>
+</body>
+</html>
