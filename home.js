@@ -59,3 +59,10 @@ $('#modalClose').addEventListener('click', closeModal); $('#vehicleModal').addEv
 document.querySelectorAll('.calc-tab').forEach((tab) => tab.addEventListener('click', () => { document.querySelectorAll('.calc-tab').forEach((item) => item.classList.remove('active')); tab.classList.add('active'); const fuelMode = tab.dataset.calc === 'fuel'; $('#calcLabel').textContent = fuelMode ? '¿Cuánto gastas semanalmente en gasolina?' : '¿Cuántos kilómetros recorres al día?'; $('#calcInput').value = fuelMode ? 450 : 35; $('#calcInput').min = fuelMode ? 50 : 1; $('#calcInput').max = fuelMode ? 2000 : 200; $('#calcRange').min = fuelMode ? 50 : 5; $('#calcRange').max = fuelMode ? 2000 : 200; $('#calcRange').value = $('#calcInput').value; $('#calcUnit').textContent = fuelMode ? 'Bs.' : 'km'; updateSavings(); }));
 $('#calcInput').addEventListener('input', () => { $('#calcRange').value = $('#calcInput').value; updateSavings(); }); $('#calcRange').addEventListener('input', () => { $('#calcInput').value = $('#calcRange').value; updateSavings(); });
 $('#contactForm').addEventListener('submit', (event) => { event.preventDefault(); $('#formStatus').textContent = '¡Gracias! Un asesor de Huixin Motors te contactará muy pronto.'; event.target.reset(); }); updateSavings();
+// Imágenes locales de f-a-huixin.
+const localVehicleImages = { ant: 'f-a-huixin/Microauto Rojo en Showroom Moderno.png', 'baby-dragon': 'f-a-huixin/baby dragon.jpeg', cargo: 'f-a-huixin/520.jpeg', family: 'f-a-huixin/WhatsApp Image 2026-12-01 at 2.41.47 PM.jpeg' };
+vehicles.forEach((vehicle) => { if (localVehicleImages[vehicle.id]) vehicle.image = localVehicleImages[vehicle.id]; });
+renderVehicles(document.querySelector('.filter-btn.active')?.dataset.category || 'Todos');
+const safeLocalVehicleImages = { ant: 'f-a-huixin/ant-huixin.png', 'baby-dragon': 'f-a-huixin/baby-dragon.jpeg', cargo: 'f-a-huixin/cargo-huixin.jpeg', family: 'f-a-huixin/family-huixin.jpeg' };
+vehicles.forEach((vehicle) => { if (safeLocalVehicleImages[vehicle.id]) vehicle.image = safeLocalVehicleImages[vehicle.id]; });
+renderVehicles(document.querySelector('.filter-btn.active')?.dataset.category || 'Todos');
