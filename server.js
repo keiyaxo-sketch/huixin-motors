@@ -20,6 +20,10 @@ const vehicles = [
   { id: 'family', name: 'Huixin Family', category: 'Familiares', range: 360, speed: 120, charge: 5, price: 'Consultar precio', motor: '50 kW eléctrico', battery: '45 kWh Li-ion' }
 ];
 
+// En memoria, la unidad roja es el Huixin 520; Huixin-Ant queda como modelo independiente.
+vehicles[0] = { id: '520', name: 'Huixin 520', category: 'Urbanos compactos', range: 301, speed: 100, charge: 3, price: 'Desde $ 12.990', motor: '30 kW electrico', battery: '31.8 kWh Li-ion' };
+vehicles.push({ id: 'ant', name: 'Huixin-Ant', category: 'Urbanos compactos', range: 301, speed: 100, charge: 3, price: 'Consultar precio', motor: '30 kW electrico', battery: '31.8 kWh Li-ion' });
+
 app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
@@ -89,12 +93,17 @@ async function initializeDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE INDEX IF NOT EXISTS leads_created_at_idx ON leads (created_at DESC);
+    UPDATE vehicles SET id = '520', name = 'Huixin 520' WHERE id = 'ant' AND name = 'Huixin-Ant' AND NOT EXISTS (SELECT 1 FROM vehicles WHERE id = '520');
     INSERT INTO vehicles (id, name, category, range_km, max_speed_kmh, charge_hours, price, motor, battery)
     VALUES
       ('ant', 'Huixin-Ant', 'Urbanos compactos', 301, 100, 3, 'Desde $ 12.990', '30 kW eléctrico', '31.8 kWh Li-ion'),
       ('baby-dragon', 'Baby Dragon', 'Urbanos compactos', 220, 80, 4, 'Desde $ 10.490', '20 kW eléctrico', '26.5 kWh Li-ion'),
       ('cargo', 'Huixin Cargo', 'Utilitarios / carga', 270, 90, 4, 'Consultar precio', '30 kW eléctrico', '32 kWh Li-ion'),
       ('family', 'Huixin Family', 'Familiares', 360, 120, 5, 'Consultar precio', '50 kW eléctrico', '45 kWh Li-ion')
+    ON CONFLICT (id) DO NOTHING;
+    UPDATE vehicles SET name = 'Huixin-Ant', price = 'Consultar precio' WHERE id = 'ant';
+    INSERT INTO vehicles (id, name, category, range_km, max_speed_kmh, charge_hours, price, motor, battery)
+    VALUES ('520', 'Huixin 520', 'Urbanos compactos', 301, 100, 3, 'Desde $ 12.990', '30 kW electrico', '31.8 kWh Li-ion')
     ON CONFLICT (id) DO NOTHING;
   `);
 }

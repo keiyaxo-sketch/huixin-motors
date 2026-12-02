@@ -63,6 +63,14 @@ $('#contactForm').addEventListener('submit', (event) => { event.preventDefault()
 const localVehicleImages = { ant: 'f-a-huixin/Microauto Rojo en Showroom Moderno.png', 'baby-dragon': 'f-a-huixin/baby dragon.jpeg', cargo: 'f-a-huixin/520.jpeg', family: 'f-a-huixin/WhatsApp Image 2026-12-01 at 2.41.47 PM.jpeg' };
 vehicles.forEach((vehicle) => { if (localVehicleImages[vehicle.id]) vehicle.image = localVehicleImages[vehicle.id]; });
 renderVehicles(document.querySelector('.filter-btn.active')?.dataset.category || 'Todos');
+// Corrección de catálogo: la unidad roja corresponde al modelo 520, no al Huixin-Ant.
+vehicles.splice(0, 1, {id:'ant',name:'Huixin-Ant',category:'Urbanos compactos',tag:'Disponible',image:'f-a-huixin/hero-huixin.png',range:301,speed:100,charge:3,price:'Consultar precio',motor:'30 kW electrico',battery:'31.8 kWh Li-ion',dimensions:'3.35 x 1.50 x 1.61 m',passengers:'4 pasajeros',brakes:'Disco delantero / tambor trasero',description:'El Huixin-Ant es un compacto urbano pensado para moverte con agilidad, eficiencia y estilo.'});
+vehicles.push({id:'520',name:'Huixin 520',category:'Urbanos compactos',tag:'Disponible',image:'f-a-huixin/520.jpeg',range:301,speed:100,charge:3,price:'Desde $ 12.990',motor:'30 kW electrico',battery:'31.8 kWh Li-ion',dimensions:'3.35 x 1.50 x 1.61 m',passengers:'4 pasajeros',brakes:'Disco delantero / tambor trasero',description:'El Huixin 520, en su version roja, combina diseno urbano, tamano compacto y movilidad electrica eficiente.'});
+$('#modelSelect').insertAdjacentHTML('beforeend', '<option>Huixin 520</option>');
+vehicles.forEach((vehicle) => { if (vehicle.id === 'ant') vehicle.image = 'f-a-huixin/hero-huixin.png'; if (vehicle.id === '520') vehicle.image = 'f-a-huixin/520.jpeg'; });
+renderVehicles(document.querySelector('.filter-btn.active')?.dataset.category || 'Todos');
 const safeLocalVehicleImages = { ant: 'f-a-huixin/ant-huixin.png', 'baby-dragon': 'f-a-huixin/baby-dragon.jpeg', cargo: 'f-a-huixin/cargo-huixin.jpeg', family: 'f-a-huixin/family-huixin.jpeg' };
 vehicles.forEach((vehicle) => { if (safeLocalVehicleImages[vehicle.id]) vehicle.image = safeLocalVehicleImages[vehicle.id]; });
+renderVehicles(document.querySelector('.filter-btn.active')?.dataset.category || 'Todos');
+vehicles.forEach((vehicle) => { if (vehicle.id === 'ant') vehicle.image = 'f-a-huixin/hero-huixin.png'; if (vehicle.id === '520') vehicle.image = 'f-a-huixin/520.jpeg'; });
 renderVehicles(document.querySelector('.filter-btn.active')?.dataset.category || 'Todos');
